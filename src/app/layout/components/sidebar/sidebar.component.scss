@@ -27,3 +27,88 @@
     letter-spacing: 0.02em;
   }
 }
+
+:host ::ng-deep .ai-section-area {
+  position: relative;
+  padding: 1.75rem 1.5rem 2rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 174, 0, 0.28);
+  background:
+    radial-gradient(ellipse 80% 60% at 100% 0%, rgba(255, 174, 0, 0.12), transparent 55%),
+    linear-gradient(165deg, rgba(18, 24, 36, 0.98) 0%, rgba(10, 14, 22, 0.98) 100%);
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #ffae00, transparent 70%);
+  }
+
+  .ai-section-intro {
+    margin: 0;
+    max-width: 46rem;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .ai-highlight-grid {
+    row-gap: 1.25rem;
+  }
+
+  .ai-highlight-card {
+    height: 100%;
+    padding: 1.35rem 1.25rem 1.4rem;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(8, 12, 20, 0.55);
+    transition: border-color 220ms ease, transform 220ms ease;
+
+    &:hover {
+      border-color: rgba(255, 174, 0, 0.45);
+      transform: translateY(-2px);
+    }
+
+    &--accent {
+      border-color: rgba(255, 174, 0, 0.35);
+      background:
+        linear-gradient(160deg, rgba(255, 174, 0, 0.1), transparent 50%),
+        rgba(8, 12, 20, 0.55);
+    }
+
+    &__label {
+      margin: 0 0 0.65rem;
+      color: #ffcb69;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
+
+    h3 {
+      margin: 0 0 0.85rem;
+      color: #fff;
+      font-size: 1.25rem;
+      line-height: 1.3;
+    }
+
+    > p {
+      margin: 0 0 1rem;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.65;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.55;
+
+      li {
+        margin: 0.35rem 0;
+      }
+    }
+  }
+}

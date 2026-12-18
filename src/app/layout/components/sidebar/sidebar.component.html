@@ -30,6 +30,12 @@
               <span>My Skill</span>
             </a>
             <a class="list-group-item list-group-item-action"
+               [ngClass]="{ active: currentSection === 'list-item-ai' }" [ngxScrollTo]="'#list-item-ai'"
+               href="javascript:void(0);" (click)="setActiveLink('list-item-ai')">
+              <img src="assets/img/icons/home6.svg" alt=""/>
+              <span>AI</span>
+            </a>
+            <a class="list-group-item list-group-item-action"
                [ngClass]="{ active: currentSection === 'list-item-5' }" [ngxScrollTo]="'#list-item-5'"
                href="javascript:void(0);" (click)="setActiveLink('list-item-5')">
               <img src="assets/img/icons/home5.svg" alt=""/>
@@ -176,11 +182,12 @@
                     <div class="about-boxes2">
                       <img src="assets/img/icons/home3.svg" alt="">
                       <div class="content-area">
-                        <h4>Tech Leadership & Team Management</h4>
+                        <h4>Tech Leadership & Project Management</h4>
                         <div class="space16"></div>
-                        <p>I lead engineering teams by defining technical direction, distributing work effectively,
-                          reviewing development quality, and keeping projects on track. My role often bridges
-                          developers, stakeholders, and business teams to ensure smooth delivery.</p>
+                        <p>I lead engineering teams and manage delivery end to end—defining technical direction,
+                          planning priorities, distributing work, reviewing quality, and keeping projects on track. My
+                          role bridges developers, stakeholders, and business teams so execution stays clear and
+                          outcomes ship.</p>
                       </div>
                     </div>
                   </div>
@@ -191,9 +198,10 @@
                       <div class="content-area">
                         <h4>Business Requirement & Solution Design</h4>
                         <div class="space16"></div>
-                        <p>I analyze product requirements and turn them into practical software solutions. I’m
-                          experienced in translating business needs into technical features, helping teams deliver
-                          systems that are both useful and maintainable.</p>
+                        <p>I analyze product requirements and turn them into practical software solutions—including
+                          where AI and modern LLMs can create real leverage. I help teams translate business needs into
+                          technical features and AI-powered capabilities that are useful, maintainable, and ready to
+                          ship.</p>
                       </div>
                     </div>
                   </div>
@@ -426,6 +434,7 @@
                                 <h4>Professional Strengths</h4>
                                 <div class="space16"></div>
                                 <ul style="color: #fff; list-style: none; padding-left: 0; margin: 0;">
+                                  <li>• Project Management</li>
                                   <li>• Software Architecture</li>
                                   <li>• Requirement Analysis</li>
                                   <li>• Team Leadership</li>
@@ -516,7 +525,7 @@
                       </div>
 
                       <div class="col-lg-4 col-md-6" data-aos="zoom-out"
-                           data-aos-duration="11000">
+                           data-aos-duration="1100">
                         <div class="skill-boxarea">
                           <div class="icons">
                             <img src="assets/img/icons/skill6.svg" alt="" class="Wordpress">
@@ -527,12 +536,80 @@
                           <p>MYSQL</p>
                         </div>
                       </div>
+
+                      <div class="col-lg-4 col-md-6" data-aos="zoom-out" data-aos-duration="1200">
+                        <div class="skill-boxarea">
+                          <div class="icons">
+                            <img src="assets/img/icons/home3.svg" alt="">
+                          </div>
+                          <div class="space24"></div>
+                          <h3><span class="counter" appCounter [countTo]="91">91</span>%</h3>
+                          <div class="space16"></div>
+                          <p>Project Management</p>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
             <!--===== SKILL AREA ENDS =======-->
+          </div>
+          <div class="space50"></div>
+          <div id="list-item-ai">
+            <!--===== AI AREA STARTS =======-->
+            <div class="ai-section-area">
+              <div class="heading1">
+                <h5 data-aos="fade-left" data-aos-duration="800"><img
+                  src="assets/img/icons/sublogo1.svg" alt="">AI Capability</h5>
+                <div class="space24"></div>
+                <h1 data-aos="fade-left" data-aos-duration="1000">Building Faster</h1>
+                <h1 class="head" data-aos="fade-left" data-aos-duration="1100">with
+                  <span>Intelligent Tools</span>
+                </h1>
+              </div>
+              <div class="space40"></div>
+              <p class="ai-section-intro" data-aos="fade-up" data-aos-duration="900">
+                I use AI as a practical advantage in engineering and product work—not as a buzzword. That means
+                shipping faster with better judgment, and helping businesses decide where AI creates real value.
+              </p>
+              <div class="space40"></div>
+              <div class="row ai-highlight-grid">
+                <div class="col-lg-6" data-aos="fade-up" data-aos-duration="900">
+                  <article class="ai-highlight-card">
+                    <p class="ai-highlight-card__label">01</p>
+                    <h3>AI-Assisted Development</h3>
+                    <p>
+                      I use modern AI tools (LLMs, coding assistants) to accelerate coding, analysis, documentation,
+                      and delivery—while keeping architecture decisions, reviews, and quality ownership with the
+                      engineering team.
+                    </p>
+                    <ul>
+                      <li>Faster feature exploration and implementation</li>
+                      <li>Clearer specs, docs, and technical breakdowns</li>
+                      <li>Human review stays in the loop for reliable outcomes</li>
+                    </ul>
+                  </article>
+                </div>
+                <div class="col-lg-6" data-aos="fade-up" data-aos-duration="1100">
+                  <article class="ai-highlight-card ai-highlight-card--accent">
+                    <p class="ai-highlight-card__label">02</p>
+                    <h3>AI Product Integration</h3>
+                    <p>
+                      When business direction is unclear, I help identify where AI and modern technology fit—proposing
+                      features, evaluating trade-offs, and aligning partners so ideas become shippable product
+                      capabilities.
+                    </p>
+                    <ul>
+                      <li>Feature direction when priorities are still fuzzy</li>
+                      <li>Practical LLM / AI use cases tied to business goals</li>
+                      <li>Cross-company collaboration for integrations and joint solutions</li>
+                    </ul>
+                  </article>
+                </div>
+              </div>
+            </div>
+            <!--===== AI AREA ENDS =======-->
           </div>
           <div class="space30"></div>
           <div id="list-item-5">
