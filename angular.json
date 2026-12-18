@@ -26,6 +26,7 @@
             "assets": [
               {
                 "glob": "**/*",
+                "ignore": ["index.html"],
                 "input": "public"
               }
             ],

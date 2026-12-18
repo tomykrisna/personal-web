@@ -1,5 +1,5 @@
 import {CommonModule} from '@angular/common';
-import {ChangeDetectionStrategy, Component, EventEmitter, HostListener, Input, Output} from '@angular/core';
+import {ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, Output, ViewChild} from '@angular/core';
 import {PortfolioProjectViewModel} from '../../../services/portfolio.mapper';
 
 @Component({
@@ -14,6 +14,12 @@ export class PortfolioDetailModalComponent {
   @Input() project: PortfolioProjectViewModel | null = null;
   @Input() isOpen = false;
   @Output() close = new EventEmitter<void>();
+  private panel?: HTMLDialogElement;
+
+  @ViewChild('dialog') set dialog(element: ElementRef<HTMLDialogElement> | undefined) {
+    this.panel = element?.nativeElement;
+    this.panel?.showModal();
+  }
 
   get hasExternalLink(): boolean {
     return !!this.project?.url && /^https?:\/\//i.test(this.project.url);
@@ -24,13 +30,7 @@ export class PortfolioDetailModalComponent {
   }
 
   onClose(): void {
+    this.panel?.close();
     this.close.emit();
-  }
-
-  @HostListener('document:keydown.escape')
-  onEscKey(): void {
-    if (this.isOpen) {
-      this.onClose();
-    }
   }
 }

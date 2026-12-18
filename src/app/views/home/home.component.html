@@ -1,0 +1,185 @@
+<div class="studio" [class.light-mode]="light">
+  <header class="mast">
+    <div class="shell bar">
+      <a href="index#list-item-1" class="brand" (click)="closeMenu()" aria-label="Tomsdev home">
+        <img src="tomsdev.svg" alt="" width="39" height="32">tomsdev
+      </a>
+      <nav id="navigation" [class.expanded]="menuOpen" aria-label="Main">
+        @for (item of navigation; track item.id) {
+          <a [href]="'index#' + item.id" [attr.aria-current]="active === item.id ? 'location' : null"
+             (click)="closeMenu()">{{ item.label }}</a>
+        }
+      </nav>
+      <div class="actions">
+        <button class="theme" type="button" (click)="toggleTheme()" [attr.aria-label]="light ? 'Use dark theme' : 'Use light theme'">
+          <i class="fa-solid" [class.fa-sun]="!light" [class.fa-moon]="light" aria-hidden="true"></i>
+        </button>
+        <a class="pill small" href="index#list-item-8" [attr.aria-current]="active === 'list-item-8' ? 'location' : null"
+           (click)="closeMenu()">Let’s talk <span>↗</span></a>
+        <button type="button" class="menu" aria-controls="navigation" [attr.aria-expanded]="menuOpen"
+                (click)="menuOpen = !menuOpen" aria-label="Toggle navigation">
+          <i class="fa-solid" [class.fa-bars]="!menuOpen" [class.fa-xmark]="menuOpen" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main (click)="closeMenu()">
+    <section id="list-item-1" class="hero shell" aria-labelledby="name">
+      <div class="pitch">
+        <div class="identity">Full-stack Engineer &amp; Tech Lead</div>
+        <h1 id="name"><span>Tomy Krisna </span><em>Permadi.</em></h1>
+        <p class="role">Tech Dev Section Head at <strong>Youtap</strong></p>
+        <p>I help businesses decide what to build, work with partners on integrations, and lead engineering teams from idea to launch.</p>
+        <div class="actions">
+          <a class="pill filled" href="index#list-item-5">View my work <span>↓</span></a>
+          <a class="pill" [href]="cv" download>Download CV
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="hero-portrait">
+        <app-hero-art/>
+        <div class="tenure"><strong>9+</strong> <span>Years of<br>experience</span></div>
+      </div>
+    </section>
+
+    <div class="stack" id="list-item-4" aria-label="Technology stack">
+      <div class="shell technologies">
+        <span><b>TS</b> TypeScript</span>
+        <span><i class="fa-brands fa-angular" aria-hidden="true"></i>Angular</span>
+        <span><i class="fa-brands fa-react" aria-hidden="true"></i>React</span>
+        <span><i class="fa-brands fa-node-js" aria-hidden="true"></i>Node.js</span>
+        <span><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><circle cx="16" cy="16" r="7"/><circle cx="25" cy="6" r="3"/><path d="M20 3A14 14 0 1 0 29 11" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>Ionic</span>
+        <span><i class="fa-brands fa-java" aria-hidden="true"></i>Java</span>
+        <span><i class="fa-brands fa-golang" aria-hidden="true"></i>Go</span>
+      </div>
+    </div>
+
+    <section class="shell block" id="list-item-5" aria-labelledby="work">
+      <div data-reveal>
+        <p class="eyebrow">Portfolio</p>
+        <h2 id="work">Selected <em>work.</em></h2>
+      </div>
+      @if (portfolio.loading$()) {
+        <p role="status">Loading projects…</p>
+      } @else if (portfolio.error$()) {
+        <p>Projects couldn’t load. <button type="button" class="pill" (click)="loadWork()">Try again</button></p>
+      } @else {
+        <app-portfolio-section [showcase]="true" [projects]="portfolio.data$().project"
+                               (projectSelected)="openProject($event)"/>
+      }
+    </section>
+
+    <section class="shell block split" id="list-item-3" aria-labelledby="expertise">
+      <div class="service-intro" data-reveal>
+        <p class="eyebrow">Expertise</p>
+        <h2 id="expertise">How I <em>help.</em></h2>
+        <p>From choosing the right feature to launching it with your team.</p>
+      </div>
+      <div class="services" data-reveal>
+        @for (service of expertise; track service.title; let i = $index) {
+          <details [open]="i === 0">
+            <summary><small>0{{ i + 1 }}</small><span>{{ service.title }}</span></summary>
+            <p>{{ service.detail }}</p>
+          </details>
+        }
+      </div>
+    </section>
+
+    <section class="shell block ai" id="list-item-ai" aria-labelledby="ai">
+      <div class="ai-heading" data-reveal>
+        <div>
+          <p class="eyebrow">Applied AI</p>
+          <h2 id="ai">AI in <em>practice.</em></h2>
+        </div>
+        <svg class="signal" viewBox="0 -55 600 250" fill="none" stroke="currentColor" aria-hidden="true">
+          @for (i of strands; track i) {
+            <path [attr.d]="'M0 90 C160 ' + (90 - i * 9) + ' 180 ' + (i * 13) + ' 300 90 S470 ' + (260 - 12 * i) + ' 600 90'"/>
+          }
+        </svg>
+      </div>
+      <div class="ai-pair">
+        <article data-reveal>
+          <i class="fa-solid fa-code" aria-hidden="true"></i>
+          <h3>AI-assisted development</h3>
+          <p>I use coding assistants to explore approaches, draft code and document decisions. I review the output with my team and test it against the requirements.</p>
+        </article>
+        <article data-reveal>
+          <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+          <h3>AI product integration</h3>
+          <p>I work with product teams and integration partners to identify where a language model can improve a workflow, weigh the trade-offs and build the feature.</p>
+        </article>
+      </div>
+      <div class="credentials" data-reveal>
+        <h3>Anthropic certificates</h3>
+        <ul>
+          @for (credential of credentials; track credential.title) {
+            <li>
+              <a [href]="credential.url" target="_blank" rel="noopener">
+                <span class="badge" aria-hidden="true"><i [class]="'fa-solid ' + credential.icon"></i></span>
+                <div>
+                  <strong>{{ credential.title }}</strong>
+                  <small>{{ credential.issuer }} · Issued {{ credential.issued }}</small>
+                  <span class="view">Verify certificate ↗</span>
+                </div>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="shell block split" id="list-item-2" aria-labelledby="about">
+      <div data-reveal>
+        <p class="eyebrow">About me</p>
+        <h2 id="about">I’m <em>Tomy.</em></h2>
+        <div class="portrait">
+          <img src="assets/img/all-images/profile/tomy.jpeg" loading="lazy" alt="Tomy Krisna Permadi">
+        </div>
+        <p>As Tech Dev Section Head at Youtap, I lead the teams behind merchant tools, online ordering and payments. I still write code, but some of my most valuable work happens before we build: helping partners agree on what problem to solve.</p>
+        <p>My toolkit also includes NestJS, Kotlin and MySQL.</p>
+        <a class="pill" [href]="cv" download>Download CV <span>↓</span></a>
+      </div>
+      <div data-reveal>
+        <h3>Experience</h3>
+        @for (job of experience; track job[0]) {
+          <div class="job">
+            <small>{{ job[2] }}</small>
+            <h4>{{ job[0] }}</h4>
+            <p>{{ job[1] }}</p>
+          </div>
+        }
+        <details>
+          <summary>Education</summary>
+          <p>Bachelor of Information Systems · Brawijaya University (2012)</p>
+          <p>Computer and Network Engineering · SMK Negeri 1 Nabire (2009)</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="shell block split contact" id="list-item-8" aria-labelledby="contact">
+      <div data-reveal>
+        <p class="eyebrow">Get in touch</p>
+        <h2 id="contact">Let’s <em>talk.</em></h2>
+        <a class="email" [href]="'mailto:' + email">{{ email }} ↗</a>
+        <div class="social">
+          <a href="https://wa.me/6285254451922" target="_blank" rel="noopener">WhatsApp ↗</a>
+          <a href="https://www.linkedin.com/in/tomy-krisna-permadi/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://www.instagram.com/tomy_krisna/" target="_blank" rel="noopener">Instagram ↗</a>
+        </div>
+      </div>
+      <form (ngSubmit)="compose()" data-reveal>
+        <label for="message">What would you like to build?</label>
+        <textarea id="message" name="message" [(ngModel)]="message" rows="4" placeholder="Tell me about your project…"></textarea>
+        <button class="pill filled" type="submit">Open email draft <span>↗</span></button>
+      </form>
+    </section>
+  </main>
+  <footer class="shell">
+    <span>© {{ year }} Tomy Krisna Permadi</span>
+    <a href="index#list-item-1">Back to top ↑</a>
+  </footer>
+  <app-portfolio-detail-modal [isOpen]="!!project" [project]="project" (close)="closeProject()"/>
+</div>

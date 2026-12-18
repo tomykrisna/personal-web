@@ -1,6 +1,6 @@
 <div class="portfolio-section-area portfolio-premium">
-  <div class="container">
-    <div class="row">
+  <div [class.container]="!showcase" [class.showcase]="showcase">
+    <div class="row" *ngIf="!showcase">
       <div class="col-lg-12">
         <div class="portfolio-header heading1">
           <h5 data-aos="fade-left" data-aos-duration="800"><img src="assets/img/icons/sublogo1.svg" alt="">My Portfolio</h5>
@@ -13,6 +13,18 @@
       </div>
     </div>
 
+    @if (showcase && mappedProjects.length > 3) {
+      <button type="button" class="toggle" [attr.aria-expanded]="expanded" (click)="toggleGallery()">
+        {{ expanded ? 'Show selected work −' : 'All projects (' + mappedProjects.length + ') +' }}
+      </button>
+    }
+    @if (showcase && !expanded && mappedProjects.length) {
+      <div class="selection">
+        @for (item of mappedProjects.slice(0, 3); track item.id) {
+          <app-portfolio-card [project]="item" (viewDetails)="openProject($event)"/>
+        }
+      </div>
+    } @else {
     <div class="portfolio-premium__masonry" *ngIf="mappedProjects.length; else noProjectState">
       <div class="portfolio-premium__column" *ngFor="let column of groupedProjects; trackBy: trackByColumnIndex">
         <app-portfolio-card
@@ -31,7 +43,7 @@
         type="button"
         class="portfolio-premium__page-btn"
         *ngFor="let page of pageNumbers; trackBy: trackByPage"
-        [class.is-active]="page === currentPage"
+        [class.is-active]="page === currentPage" [attr.aria-current]="page === currentPage ? 'page' : null"
         (click)="goToPage(page)"
       >
         {{ page }}
@@ -40,6 +52,7 @@
         Next
       </button>
     </div>
+    }
 
     <ng-template #noProjectState>
       <div class="portfolio-premium__empty">

@@ -1,4 +1,4 @@
-<section class="portfolio-modal" *ngIf="isOpen && project" aria-modal="true" role="dialog">
+<dialog #dialog class="portfolio-modal" *ngIf="isOpen && project" aria-labelledby="project-title" (cancel)="onClose()">
   <div class="portfolio-modal__backdrop" (click)="onClose()"></div>
 
   <div class="portfolio-modal__panel">
@@ -10,7 +10,7 @@
 
     <div class="portfolio-modal__content">
       <p class="portfolio-modal__label">{{ project.name || 'Product Case Study' }}</p>
-      <h2>{{ project.displayTitle }}</h2>
+      <h2 id="project-title">{{ project.displayTitle }}</h2>
       <p class="portfolio-modal__date">{{ project.formattedDate }}</p>
 
       <div class="portfolio-modal__stack">
@@ -31,4 +31,4 @@
       </div>
     </div>
   </div>
-</section>
+</dialog>

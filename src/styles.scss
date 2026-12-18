@@ -7,3 +7,5 @@
 @use "../public/assets/css/plugins/slick-slider.css";
 @use "../public/assets/css/plugins/nice-select.css";
 @use "../public/assets/scss/main.scss";
+@use "./app/views/home/_sections.scss";
+@use "./app/views/home/_motion.scss";

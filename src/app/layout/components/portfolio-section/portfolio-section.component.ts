@@ -14,6 +14,18 @@ import {PortfolioCardComponent} from '../portfolio-card/portfolio-card.component
 })
 export class PortfolioSectionComponent {
   private readonly pageSize = 12;
+  @Input() showcase = false;
+  expanded = false;
+
+  toggleGallery(): void {
+    this.expanded = !this.expanded;
+    this.goToPage(1);
+    this.scrollToWork();
+  }
+
+  private scrollToWork() {
+    if (this.showcase) document.getElementById('list-item-5')?.scrollIntoView();
+  }
 
   @Input() set projects(value: Project[] | null | undefined) {
     const normalizedProjects = value ?? [];
@@ -73,22 +85,15 @@ export class PortfolioSectionComponent {
     }
     this.currentPage = page;
     this.updatePagination();
+    this.scrollToWork();
   }
 
   goPrevPage(): void {
-    if (!this.canGoPrev) {
-      return;
-    }
-    this.currentPage -= 1;
-    this.updatePagination();
+    this.goToPage(this.currentPage - 1);
   }
 
   goNextPage(): void {
-    if (!this.canGoNext) {
-      return;
-    }
-    this.currentPage += 1;
-    this.updatePagination();
+    this.goToPage(this.currentPage + 1);
   }
 
   private updatePagination(): void {

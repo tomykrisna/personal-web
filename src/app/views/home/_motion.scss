@@ -1,0 +1,170 @@
+// Use the section as the scroll reference so moving its children never shifts the trigger.
+@mixin scrub($name, $timeline: view(), $from: entry 0%, $to: entry 90%) {
+  animation: $name linear both;
+  animation-timeline: $timeline;
+  animation-range: $from $to;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  app-home .studio {
+    .identity, h1 > *, .pitch p, .pitch .actions, .entered {
+      animation: arrive .8s cubic-bezier(.2,.7,.2,1) backwards;
+      transform-origin: left bottom;
+    }
+    h1 span:first-child { animation-delay: .08s; }
+    h1 em { animation-delay: .17s; }
+    .pitch .role { animation-delay: .26s; }
+    .pitch p { animation-delay: .35s; }
+    .pitch .actions { animation-delay: .44s; }
+    details[open] p { animation: unfold .42s ease-out; transform-origin: top; }
+    .bar nav.expanded { animation: unfold .25s ease-out; }
+    .ai-pair article {
+      transform-style: preserve-3d;
+      transition: box-shadow .35s, border-color .35s, translate .35s;
+      h3, p { transition: translate .35s ease-out; }
+    }
+    @media (hover: hover) {
+      .ai-pair article:hover {
+        translate: 0 -7px;
+        box-shadow: 0 18px 34px #00151642, inset 0 0 36px #ffae0010;
+        h3 { translate: 0 0 32px; }
+        p { translate: 0 0 18px; }
+      }
+      .showcase .portfolio-card:is(:hover, :focus-visible) {
+        transform: perspective(960px) translateY(-8px) rotateX(5deg) rotateY(-3deg);
+        box-shadow: 0 22px 38px #00151655, 0 6px 0 #ffae0033;
+      }
+      .pill:hover { box-shadow: 0 5px 0 #ffae0055; }
+      .pill:active { transform: translateY(2px); box-shadow: none; }
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    app-home .studio {
+      .mast::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 -1px;
+        height: 2px;
+        background: var(--accent);
+        transform-origin: left;
+        @include scrub(draw-line, scroll(root), 0%, 100%);
+      }
+      .hero {
+        view-timeline: --intro;
+        h1 {
+          transform-origin: left;
+          @include scrub(hero-shift, --intro, exit 0%, exit 85%);
+        }
+        .pitch { @include scrub(hero-rise, --intro, exit 0%, exit 100%); }
+        .pitch .pill { @include scrub(button-drift, --intro, exit 0%, exit 90%); }
+        .pitch .pill + .pill { animation-range: exit 15% exit 100%; }
+        .tenure { @include scrub(badge-lift, --intro, exit 0%, exit 75%); }
+      }
+      .technologies {
+        view-timeline: --stack;
+        span {
+          @include scrub(stack-rise, --stack, cover 0%, cover 34%);
+          &:nth-child(even) { animation-range: cover 4% cover 40%; }
+        }
+      }
+
+      .block {
+        h2 {
+          transform-origin: left bottom;
+          @include scrub(title-rise, view(), cover 0%, cover 32%);
+        }
+        h2 em {
+          display: inline-block;
+          @include scrub(accent-slide, view(), cover 0%, cover 42%);
+        }
+      }
+      .showcase {
+        .toggle { @include scrub(row-in, view(), cover 0%, cover 32%); }
+        app-portfolio-card {
+          transform-origin: 50% 15%;
+          @include scrub(card-rise, view(), cover 0%, cover 35%);
+        }
+        .portfolio-card__overlay { @include scrub(title-rise, view(), cover 0%, cover 23%); }
+        .selection app-portfolio-card:nth-child(2) { animation-range: cover 2% cover 36%; }
+        .selection app-portfolio-card:nth-child(3) { animation-range: cover 4% cover 40%; }
+      }
+      .services details, .job, .social a, .split > div > p:not(.eyebrow) {
+        @include scrub(row-in, view(), cover 0%, cover 28%);
+      }
+      .services details:nth-child(even), .job:nth-child(even) { --direction: -1; }
+      .ai-pair article {
+        --direction: -1;
+        transform-origin: right center;
+        @include scrub(panel-in, view(), cover 0%, cover 42%);
+        &:last-child { --direction: 1; transform-origin: left center; }
+      }
+      .ai-pair article p { @include scrub(title-rise, view(), cover 0%, cover 23%); }
+      .credentials li {
+        @include scrub(card-rise, view(), cover 0%, cover 32%);
+        &:nth-child(2) { animation-range: cover 3% cover 36%; }
+        &:nth-child(3) { animation-range: cover 6% cover 40%; }
+      }
+      .split .pill { @include scrub(stack-rise, view(), cover 0%, cover 20%); }
+      .contact form { @include scrub(card-rise, view(), cover 0%, cover 26%); }
+      .contact .email {
+        display: inline-block;
+        @include scrub(row-in, view(), cover 0%, cover 22%);
+      }
+
+      @media (min-width: 851px) {
+        .service-intro { position: sticky; top: 20vh; align-self: start; }
+      }
+    }
+  }
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: perspective(950px) translate3d(0, 35px, -75px) rotateX(-50deg); }
+}
+@keyframes draw-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes hero-shift {
+  to { transform: perspective(950px) translate3d(-8%, -5%, -110px) rotateY(28deg) rotateX(-12deg); }
+}
+@keyframes hero-rise {
+  to { translate: 0 -12%; }
+}
+@keyframes button-drift {
+  to { translate: 0 -24px; }
+}
+@keyframes badge-lift {
+  to { transform: perspective(700px) translateY(-70%) rotateY(-24deg); }
+}
+@keyframes stack-rise {
+  from { transform: perspective(550px) translateY(38px) rotateX(-65deg); opacity: .35; }
+  to { transform: perspective(550px) translateY(0) rotateX(0); opacity: 1; }
+}
+@keyframes title-rise {
+  from { transform: perspective(850px) translateY(45px) rotateX(-60deg); opacity: .25; }
+}
+@keyframes accent-slide {
+  from { transform: perspective(720px) translateX(1em) rotateY(56deg); }
+}
+@keyframes card-rise {
+  from { transform: perspective(1200px) translate3d(0, min(9vh, 96px), -135px) rotateX(-32deg); opacity: .35; }
+  to { transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0); opacity: 1; }
+}
+@keyframes row-in {
+  from {
+    transform: perspective(900px) translate3d(calc(var(--direction, 1) * 8%), 24px, -55px) rotateY(calc(var(--direction, 1) * -22deg));
+    opacity: .3;
+  }
+}
+@keyframes panel-in {
+  from {
+    transform: perspective(1050px) translateY(54px) rotateY(calc(var(--direction) * 60deg));
+    opacity: .3;
+  }
+  to { transform: perspective(1050px) translateY(0) rotateY(0); opacity: 1; }
+}
+@keyframes unfold {
+  from { opacity: 0; transform: perspective(800px) translateY(-12px) rotateX(-40deg); }
+}

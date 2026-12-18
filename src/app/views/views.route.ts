@@ -11,10 +11,6 @@ import { BlogSingleComponent } from "./blog-single/blog-single.component";
 
 export const VIEWS_ROUTE: Route[] = [
     {
-        path: 'index',
-        component: Index3Component
-    },
-    {
         path: 'index-2',
         component: Index2Component
     },

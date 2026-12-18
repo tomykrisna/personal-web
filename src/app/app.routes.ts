@@ -10,6 +10,10 @@ export const routes: Routes = [
         pathMatch: 'full',
       },
     {
+        path: 'index',
+        loadComponent: () => import('./views/home/home.component').then(m => m.HomeComponent)
+    },
+    {
         path: '',
         component: LayoutComponent,
         loadChildren: () =>

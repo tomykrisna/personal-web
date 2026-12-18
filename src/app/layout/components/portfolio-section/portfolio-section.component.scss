@@ -4,6 +4,32 @@
   }
 }
 
+.showcase {
+  position: relative;
+  .selection {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+  .toggle, .portfolio-premium__page-btn {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    transition: background .25s, color .25s;
+    &:hover:not(:disabled), &.is-active {
+      background: var(--accent);
+      color: var(--paper);
+    }
+  }
+  .toggle { position: absolute; right: 0; bottom: calc(100% + 46px); padding: 12px 22px; }
+  .portfolio-premium__empty { color: var(--secondary); background: var(--surface); border-color: var(--line); }
+  @media (max-width: 850px) {
+    .selection { grid-template-columns: 100%; gap: 0; }
+    .toggle { position: static; margin-bottom: 24px; }
+  }
+}
+
 .portfolio-premium__masonry {
   display: flex;
   align-items: flex-start;
